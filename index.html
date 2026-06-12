@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Infografía EUREKA 2026 - UGEL Cajamarca</title>
+    <!-- Font Awesome 6 (íconos gratuitos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e9ecef;
+            font-family: 'Segoe UI', Roboto, 'Open Sans', Arial, sans-serif;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Contenedor principal estilo infografía */
+        .infografia {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        /* Encabezado con logos */
+        .header {
+            background: linear-gradient(135deg, #003366 0%, #002244 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo-ugel {
+            background: white;
+            border-radius: 16px;
+            padding: 10px 20px;
+            text-align: center;
+            min-width: 180px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .logo-ugel p {
+            color: #003366;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .logo-ugel h3 {
+            color: #003366;
+            margin: 5px 0 0;
+        }
+        .logo-eureka {
+            text-align: right;
+        }
+        .logo-eureka h1 {
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+        .logo-eureka p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        @media (max-width: 700px) {
+            .header { flex-direction: column; text-align: center; }
+            .logo-eureka { text-align: center; }
+        }
+
+        /* Títulos de sección */
+        .section-title {
+            background-color: #FF6600;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .section-title i {
+            margin-right: 10px;
+        }
+
+        /* Bloques internos */
+        .content-block {
+            padding: 20px 30px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .grid-2col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .card {
+            background: #f8f9fa;
+            border-radius: 24px;
+            padding: 20px;
+            flex: 1 1 280px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 {
+            color: #003366;
+            border-left: 5px solid #FF6600;
+            padding-left: 12px;
+            margin-bottom: 15px;
+        }
+        .badge {
+            background: #00994D;
+            color: white;
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #dee2e6;
+            text-align: left;
+        }
+        th {
+            background: #003366;
+            color: white;
+        }
+        .highlight {
+            background: #FFF3CD;
+            border-left: 8px solid #FF6600;
+            padding: 20px;
+            border-radius: 24px;
+            margin: 25px 0;
+        }
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .timeline-item {
+            background: #e9ecef;
+            border-radius: 20px;
+            padding: 15px;
+            flex: 1;
+            text-align: center;
+            font-weight: bold;
+        }
+        .contacto {
+            background: #003366;
+            color: white;
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        .contacto a {
+            color: #FFD966;
+            text-decoration: none;
+        }
+        .footer-note {
+            background: #002244;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+        i.fa, i.far, i.fas {
+            margin-right: 8px;
+            color: #FF6600;
+        }
+        .etapa-ugel {
+            border: 2px solid #FF6600;
+            background: #FFF8F0;
+        }
+        .btn-cta {
+            background: #FF6600;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="infografia">
+
+    <!-- ENCABEZADO CON LOGOS (inserte aquí las imágenes reales) -->
+    <div class="header">
+        <div class="logo-ugel">
+            <!-- Aquí va la imagen real de UGEL Cajamarca. Reemplaza el contenido si tienes el archivo -->
+            <i class="fas fa-school" style="font-size: 2rem; color:#003366;"></i>
+            <p>UNIDAD DE GESTIÓN EDUCATIVA LOCAL</p>
+            <h3>CAJAMARCA</h3>
+            <small>“CJEM 2 KOM.”</small>
+        </div>
+        <div class="logo-eureka">
+            <h1><i class="fas fa-flask"></i> EUREKA 2026</h1>
+            <p>Feria Nacional de Ciencia y Tecnología</p>
+            <p><strong>Vida activa, creativa y saludable</strong></p>
+        </div>
+    </div>
+
+    <!-- 1. CATEGORÍAS -->
+    <div class="content-block">
+        <div class="section-title"><i class="fas fa-users"></i> Categorías de participación</div>
+        <table>
+            <tr><th>Categoría</th><th>Grados</th><th>Nivel</th><th>Participantes</th></tr>
+            <tr><td>A</td><td>1° y 2°</td><td>Primaria</td><td rowspan="3">2 estudiantes (expositores)</td></tr>
+            <tr><td>B</td><td>3° y 4°</td><td>Primaria</td></tr>
+            <tr><td>C</td><td>5° y 6°</td><td>Primaria</td></tr>
+            <tr><td>D</td><td>1° y 2°</td><td>Secundaria</td><td rowspan="2">1 o 2 estudiantes</td></tr>
+            <tr><td>E</td><td>3°, 4° y 5°</td><td>Secundaria</td></tr>
+        </table>
+        <p style="margin-top: 10px;"><i class="fas fa-chalkboard-teacher"></i> <strong>Docente asesor:</strong> 1 por equipo.</p>
+    </div>
+
+    <!-- 2. COMPETENCIAS Y ÁREAS -->
+    <div class="content-block">
+        <div class="section-title"><i class="fas fa-microscope"></i> Competencias y áreas</div>
+        <div class="grid-2col">
+            <div class="card">
+                <h3><i class="fas fa-leaf"></i> Primaria (A, B, C)</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Indagación científica</strong> (descriptiva/experimental)</li>
+                    <li><strong>Soluciones tecnológicas</strong></li>
+                    <li><strong>Indagación social</strong> (historia / problema ambiental)</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-chart-line"></i> Secundaria (D, E)</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Indagación científica</strong> (experimental/descriptiva)</li>
+                    <li><strong>Soluciones tecnológicas</strong></li>
+                    <li><strong>Ciencias Sociales</strong> (historia, ambiente, economía)</li>
+                </ul>
+            </div>
+        </div>
+        <p><i class="fas fa-check-circle"></i> Los proyectos deben ser parte de la planificación curricular regular.</p>
+    </div>
+
+    <!-- 3. ETAPAS DE PARTICIPACIÓN (destacando UGEL) -->
+    <div class="content-block">
+        <div class="section-title"><i class="fas fa-road"></i> Etapas del concurso</div>
+        <div class="timeline">
+            <div class="timeline-item">🏫 Institucional<br><small>Selección en cada I.E.</small></div>
+            <div class="timeline-item etapa-ugel">🏢 <strong>UGEL CAJAMARCA</strong><br><small>Evaluación y definición de ganadores</small><br><span class="badge">Etapa clave</span></div>
+            <div class="timeline-item">🏛️ Regional (DRE)<br><small>Solo categorías D y E</small></div>
+            <div class="timeline-item">🇵🇪 Nacional<br><small>Presencial/virtual</small></div>
+        </div>
+
+        <!-- Recuadro destacado UGEL -->
+        <div class="highlight">
+            <h3><i class="fas fa-star"></i> Etapa UGEL Cajamarca – Lo más importante</h3>
+            <ul>
+                <li><strong>Categorías A, B y C</strong>: El proyecto con mayor puntaje por área es <strong>GANADOR FINAL</strong> en UGEL (no pasa a DRE). Se reconocen tres primeros puestos.</li>
+                <li><strong>Categorías D y E</strong>: El proyecto con mayor puntaje por área clasifica a la <strong>etapa regional (DRE)</strong>.</li>
+                <li><strong>Evaluación</strong>: Informe digital + cuaderno de experiencia/campo.</li>
+                <li><strong>Jurado</strong>: 2 docentes de Educación Básica + 2 profesionales académicos.</li>
+                <li><strong>Premios</strong>: Diplomas y reconocimiento institucional.</li>
+            </ul>
+            <i class="fas fa-calendar-alt"></i> <strong>Fechas tentativas:</strong> Convocatoria mayo 2026, registro hasta junio, resultados finales junio 2026. <em>(Ver comunicado oficial UGEL)</em>
+        </div>
+    </div>
+
+    <!-- 4. DESARROLLO Y REGISTRO -->
+    <div class="content-block">
+        <div class="section-title"><i class="fas fa-file-alt"></i> Desarrollo y registro</div>
+        <p><strong>Inscripción obligatoria a través del SICE</strong> (https://sice.minedu.gob.pe/). El director de la I.E. registra usando SIAGIE.</p>
+        <p><strong>Documentos necesarios (anexos de las bases):</strong> Credencial (E2), carta de compromiso (E3), autorizaciones (E4, E5), declaración jurada del asesor (E7, E9), cuaderno de campo, evidencia de planificación (para primaria).</p>
+        <p><i class="fas fa-globe"></i> <strong>Zonas rurales o VRAEM:</strong> Inscripción presencial en mesa de partes de UGEL Cajamarca.</p>
+        <div class="badge" style="background:#FF6600;">📌 Prohibido: plagio, experimentos nocivos con animales, sustancias peligrosas, fuego abierto.</div>
+    </div>
+
+    <!-- 5. INFORMACIÓN PRÁCTICA Y CONTACTO -->
+    <div class="content-block">
+        <div class="section-title"><i class="fas fa-phone-alt"></i> Información práctica</div>
+        <div class="contacto">
+            <div>
+                <i class="fas fa-map-marker-alt"></i> UGEL Cajamarca<br>
+                Dirección: [Completar dirección oficial]<br>
+                Teléfono: [Número UGEL] <br>
+                Correo: <a href="#">eureka@ugelcajamarca.gob.pe</a> (institucional)
+            </div>
+            <div>
+                <i class="fas fa-link"></i> Enlaces oficiales<br>
+                <a href="http://www.minedu.gob.pe/ciencia-tecnologia-eureka/" target="_blank">Bases EUREKA 2026</a><br>
+                <a href="https://sice.minedu.gob.pe/" target="_blank">Sistema SICE (inscripción)</a><br>
+                Consultas: <a href="mailto:eureka@minedu.gob.pe">eureka@minedu.gob.pe</a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="#" class="btn-cta"><i class="fas fa-download"></i> Descarga bases y anexos completos</a>
+            <p style="margin-top: 15px;"><i class="fas fa-gavel"></i> <strong>Normas éticas:</strong> No plagio, respeto a animales y personas, uso seguro de materiales.</p>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <div class="footer-note">
+        <i class="fas fa-lightbulb"></i> ¡Inscribe tu proyecto en tu I.E. y representa a Cajamarca en EUREKA 2026! <br>
+        Infografía basada en RVM N° 106-2026-MINEDU. Para más detalles revisar las bases oficiales.
+    </div>
+</div>
+</body>
+</html>
